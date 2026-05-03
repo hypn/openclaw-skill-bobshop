@@ -8,13 +8,19 @@ description: Search BidOrBuy listings for second-hand DVDs. Use when asked to lo
 Search BidOrBuy DVD listings for a requested movie title, discard false positives, and return a cleaned result set.
 
 ## Requirements
+- `jq`
+- `curl`
+- `awk`
+- `grep`
+- `sed`
+- network access
 
-- `scripts/get_json.sh` depends on `jq`
+Run helper scripts from this skill directory. Relative paths in this skill are relative to the directory containing `SKILL.md`.
 
 ## Workflow
 
 1. Take the movie title exactly as requested.
-2. Run `scripts/get_json.sh "<search term>"` once with that raw title.
+2. Change into the skill directory, then run `./scripts/get_json.sh "<search term>"` once with that raw title.
 3. Read the returned JSON array.
 4. Filter the candidates with model judgment.
 5. Keep results that are for the same movie or franchise the user is looking for.
@@ -56,7 +62,7 @@ Remove details such as:
 
 ## Output
 
-The fetch script returns JSON, but the final user-facing output should be a Markdown table when the current surface supports it.
+The fetch script returns JSON, but the final user-facing output should be a Markdown table when the current interface supports it.
 
 Use these columns:
 - `Title`
@@ -71,11 +77,11 @@ Format `Price` as South African Rand:
 
 ### Table rules
 
-- Prefer a Markdown table for OpenClaw and other surfaces that render Markdown tables correctly.
+- Prefer a Markdown table when the current interface renders Markdown tables correctly.
 - Keep each cell to a single line.
 - Trim repeated whitespace before output.
 - If a value is too long, shorten it cleanly rather than letting the table become messy.
-- If the current surface is known not to render Markdown tables well, fall back to a simple bullet list instead of a broken table.
+- If the current interface is known not to render Markdown tables well, fall back to a simple bullet list instead of a broken table.
 
 Example:
 
