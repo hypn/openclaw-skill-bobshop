@@ -17,4 +17,4 @@ curl -s -G \
   | grep '"event"' \
   | sed 's/^(//g' \
   | sed 's/)$//g' \
-  | jq '[.ecommerce.items[] | {item_id, item_name, price, affiliation}]'
+  | jq '[.ecommerce.items[]? | {item_id, item_name, price, affiliation}]'
